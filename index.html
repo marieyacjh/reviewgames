@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Word Game</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+
+<h1>Word Game 🎮</h1>
+<p id="question"></p>
+
+<input id="answer" placeholder="Type answer">
+<button onclick="check()">Submit</button>
+
+<p id="result"></p>
+
+<script>
+let questions = [
+  {q: "Translate 'dog'", a: "perro"},
+  {q: "Translate 'cat'", a: "gato"},
+  {q: "Translate 'sun'", a: "sol"}
+];
+
+let current = 0;
+
+function load() {
+  document.getElementById("question").innerText = questions[current].q;
+}
+
+function check() {
+  let input = document.getElementById("answer").value.toLowerCase();
+  let correct = questions[current].a;
+
+  if (input === correct) {
+    document.getElementById("result").innerText = "Correct!";
+    current++;
+
+    if (current < questions.length) {
+      load();
+    } else {
+      document.getElementById("question").innerText = "🎉 You finished!";
+    }
+  } else {
+    document.getElementById("result").innerText = "Try again!";
+  }
+
+  document.getElementById("answer").value = "";
+}
+
+load();
+</script>
+
+</body>
+</html>
